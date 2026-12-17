@@ -3,9 +3,13 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { fail, getMembership, handleError, isHttpUrl, json, requireUser } from "@/lib/api";
 
+const wishlistTuple = z
+  .tuple([z.string().trim(), z.string().trim(), z.string().trim()])
+  .refine((u) => u.every(isHttpUrl), "Provide three valid http(s) wishlist URLs");
+
 const body = z.object({
   code: z.string().trim().toUpperCase().min(4, "Invitation code is required"),
-  urls: z.tuple([z.string().trim(), z.string().trim(), z.string().trim()]).refine((u) => u.every(isHttpUrl), "Provide three valid http(s) wishlist URLs"),
+  urls: wishlistTuple.optional(),
 });
 
 export async function POST(req: Request) {
@@ -21,7 +25,9 @@ export async function POST(req: Request) {
     const memberId = crypto.randomUUID();
     await db.transaction(async (tx) => {
       await tx.insert(schema.eventMembers).values({ id: memberId, eventId: event.id, userId: user.id, canManageEvent: false, isDrawParticipant: true });
-      await tx.insert(schema.wishlists).values({ memberId, url1: urls[0], url2: urls[1], url3: urls[2] });
+      if (urls) {
+        await tx.insert(schema.wishlists).values({ memberId, url1: urls[0], url2: urls[1], url3: urls[2] });
+      }
     });
     return json({ event: { id: event.id } }, 201);
   } catch (e) {

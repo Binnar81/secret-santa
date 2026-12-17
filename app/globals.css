@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbf7f2;
-  --foreground: #1f2a24;
-  --card: #ffffff;
-  --muted: #6b746e;
-  --border: #e6ddd2;
-  --primary: #b3202a;
+  --background: #050508;
+  --foreground: #f4f4f5;
+  --card: #0c0d12;
+  --muted: #8b8f9c;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #e11d48;
   --primary-fg: #ffffff;
-  --accent: #1f5c3f;
+  --accent: #10b981;
+  --gold: #f59e0b;
 }
 
 @theme inline {
@@ -20,11 +21,35 @@
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
   --color-accent: var(--accent);
+  --color-gold: var(--gold);
   --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+.aurora-blob {
+  animation: auroraDrift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none;
+  }
 }
