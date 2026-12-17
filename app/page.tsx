@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
-import { Gift, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { getCurrentUser } from "@/lib/session";
 import { AuthForm } from "@/components/auth-form";
 import { HeroStage3D } from "@/components/hero-stage-3d";
 import { Reveal } from "@/components/reveal";
+import { SantaLogo } from "@/components/santa-logo";
 import { TiltCard } from "@/components/tilt-card";
 
 export const dynamic = "force-dynamic";
@@ -15,9 +16,7 @@ export default async function Home() {
       {/* Top Bar */}
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-[0_0_20px_rgba(225,29,72,0.45)]">
-            <Gift className="h-4 w-4" />
-          </span>
+          <SantaLogo size={34} />
           <span className="text-sm font-semibold tracking-tight text-zinc-100">Secret Santa</span>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-muted backdrop-blur-md">

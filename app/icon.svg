@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b2e"/>
+      <stop offset="100%" stop-color="#09090f"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="16" y1="14" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4d6d"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="42" y1="10" x2="54" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded dark squircle badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Santa Hat body -->
+  <path d="M16 42C18 27 28 16 40 16C45 16 48 19 47 24C43 24 41 26 42 30L46 42H16Z" fill="url(#hat)"/>
+
+  <!-- Fluffy white brim -->
+  <rect x="13" y="39" width="36" height="10" rx="5" fill="#f8fafc"/>
+
+  <!-- Pom-pom -->
+  <circle cx="48" cy="24" r="5" fill="#f8fafc"/>
+
+  <!-- Sparkling gold star -->
+  <path d="M21 15L22.6 19.4L27 21L22.6 22.6L21 27L19.4 22.6L15 21L19.4 19.4L21 15Z" fill="url(#gold)"/>
+</svg>

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CreateEventForm, JoinEventForm } from "@/components/event-forms";
 import { LogoutButton } from "@/components/logout-button";
+import { SantaLogo } from "@/components/santa-logo";
 import { SfxToggle } from "@/components/sfx-toggle";
 import { TiltCard } from "@/components/tilt-card";
 import { sfx } from "@/lib/sfx";
@@ -33,9 +34,7 @@ export function DashboardHub({
       {/* Workshop Header */}
       <header className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-[0_0_20px_rgba(225,29,72,0.4)]">
-            <Gift className="h-4 w-4" />
-          </span>
+          <SantaLogo size={38} />
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-zinc-100">
               Santa&apos;s Workshop · Hi, {firstName}
